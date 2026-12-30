@@ -35,11 +35,18 @@ The site uses the custom domain **itszhixinwang.com** (see `CNAME`). Its DNS is 
 
 ## Favorite pet photos (automatic)
 
-`tools/sync_pet_favorites.py` runs on Zhixin's Mac every 30 minutes and publishes cat and dog photos from the Apple Photos **Favorites** album:
+`tools/sync_pet_favorites.py` runs on Zhixin's Mac every 30 minutes and publishes pet photos from the Apple Photos **Favorites** album:
 
-- A photo goes on Tofu's, Mango's or Moona's page when Photos knows which pet it is (named in People & Pets, or given the pet's name as a keyword). Other cat and dog favorites go in "More favorite photos" on `pets.html`.
-- Favorites with people in them (a named person, or Photos labels like "People" or "Adult") and hidden photos are skipped.
-- Copies are resized to 1600 px and stripped of all metadata (location, camera, dates) before publishing.
-- Un-favoriting a photo removes it from the site on the next run. Only photos the sync added (in `photos/pets/favorites/`, between the `favorites:start` / `favorites:end` markers) are ever touched.
+- A favorite goes on Tofu's, Mango's or Moona's page only when Photos knows which pet it is (named in People & Pets, or given the pet's name as a keyword).
+- Zhixin may be in the photo (named "Zhixin" in People & Pets; see `SELF_NAMES`). Nobody else may.
+- When in doubt (the pet isn't named, someone else is named, there's an unnamed face, or Photos sees a person who isn't named Zhixin), the photo isn't published. It goes in the Photos album **Website - Check**, and a Mac notification says so.
+- To publish a photo from that album anyway, add it to the album **Website - Approved**.
+- To take any photo off the site, add it to the album **Website - Hide**, or un-favorite it. It's removed on the next run.
+- Hidden photos are never published. Copies are resized to 1600 px and stripped of all metadata (location, camera, dates).
+- Only photos the sync added (in `photos/pets/favorites/`, between the `favorites:start` / `favorites:end` markers) are ever touched.
 
-Setup, once, on the Mac: `bash tools/install-photo-sync.sh`, then give the Python it prints Full Disk Access. Preview with `--dry-run`; turn off with `bash tools/install-photo-sync.sh --uninstall`. The log is `~/Library/Logs/zhixin-photo-sync.log`.
+Setup on the Mac (needs Python 3.10+ and a GitHub sign-in that can push):
+
+1. `bash tools/install-photo-sync.sh` sets everything up and shows a preview. It publishes nothing.
+2. Give the Python it prints Full Disk Access (System Settings > Privacy & Security).
+3. `bash tools/install-photo-sync.sh --start` turns on the 30-minute sync. `--stop` turns it off. The log is `~/Library/Logs/zhixin-photo-sync.log`.
