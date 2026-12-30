@@ -32,3 +32,14 @@ Each pet has its own photo page (`pet-tofu.html`, `pet-mango.html`, `pet-moona.h
 In the repository's **Settings → Pages**, set **Source** to "Deploy from a branch", branch `main`, folder `/ (root)`.
 
 The site uses the custom domain **itszhixinwang.com** (see `CNAME`). Its DNS is managed in Cloudflare and must point at GitHub Pages with "DNS only" records.
+
+## Favorite pet photos (automatic)
+
+`tools/sync_pet_favorites.py` runs on Zhixin's Mac every 30 minutes and publishes cat and dog photos from the Apple Photos **Favorites** album:
+
+- A photo goes on Tofu's, Mango's or Moona's page when Photos knows which pet it is (named in People & Pets, or given the pet's name as a keyword). Other cat and dog favorites go in "More favorite photos" on `pets.html`.
+- Favorites with people in them (a named person, or Photos labels like "People" or "Adult") and hidden photos are skipped.
+- Copies are resized to 1600 px and stripped of all metadata (location, camera, dates) before publishing.
+- Un-favoriting a photo removes it from the site on the next run. Only photos the sync added (in `photos/pets/favorites/`, between the `favorites:start` / `favorites:end` markers) are ever touched.
+
+Setup, once, on the Mac: `bash tools/install-photo-sync.sh`, then give the Python it prints Full Disk Access. Preview with `--dry-run`; turn off with `bash tools/install-photo-sync.sh --uninstall`. The log is `~/Library/Logs/zhixin-photo-sync.log`.

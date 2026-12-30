@@ -243,6 +243,8 @@ T = {
     "🐶 Moona": ("🐶 Moona", "🐶 Moona", "🐶 Moona"),
     "My chickens": ("Mes poules", "Mis gallinas", "我的鸡"),
     "See photos →": ("Voir les photos →", "Ver fotos →", "查看照片 →"),
+    "More favorite photos": ("Encore plus de photos préférées", "Más fotos favoritas", "更多心爱的照片"),
+    "One of my pets": ("Un de mes animaux", "Una de mis mascotas", "我的宠物"),
     "← All pets": ("← Tous mes animaux", "← Todas mis mascotas", "← 所有宠物"),
     "Tofu · Zhixin Wang, PhD": ("Tofu · Zhixin Wang, Ph. D.", "Tofu · Zhixin Wang, PhD", "Tofu · Zhixin Wang 博士"),
     "Mango · Zhixin Wang, PhD": ("Mango · Zhixin Wang, Ph. D.", "Mango · Zhixin Wang, PhD", "Mango · Zhixin Wang 博士"),
