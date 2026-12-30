@@ -12,6 +12,7 @@ Runs on Zhixin's Mac (see tools/README-photo-sync.md). Each run:
 
 Zhixin's controls, all inside the Photos app:
   - album "Website - Approved": publish a photo from "Website - Check" anyway (it must still be a favorite)
+  - albums "Website - Tofu", "Website - Mango", "Website - Moona": say which pet a photo shows
   - album "Website - Hide": never publish this photo; it comes off the site on the next run
   - un-favoriting a photo also takes it off the site
 
@@ -44,6 +45,8 @@ PEOPLE_LABELS = {"people", "person", "adult", "child", "baby", "selfie", "crowd"
 CHECK_ALBUM = "Website - Check"
 APPROVED_ALBUM = "Website - Approved"
 HIDE_ALBUM = "Website - Hide"
+# Album "Website - Tofu" etc. also tells the sync which pet a photo shows.
+PET_ALBUM_PREFIX = "Website - "
 MAX_SIDE = 1600
 START, END = "<!-- favorites:start -->", "<!-- favorites:end -->"
 
@@ -63,7 +66,9 @@ def classify(photo):
         return "skip", None, "hidden"
     names = [str(n).strip().lower() for n in photo.persons or [] if n]
     labels, keywords = lower(photo.labels), lower(photo.keywords)
-    pets = sorted((set(names) | keywords) & set(PETS))
+    pet_albums = {a.lower().removeprefix(PET_ALBUM_PREFIX.lower()) for a in albums
+                  if a.lower().startswith(PET_ALBUM_PREFIX.lower())}
+    pets = sorted((set(names) | keywords | pet_albums) & set(PETS))
     has_self = any(n in SELF_NAMES for n in names)
     strangers = [n for n in names if n not in PETS and n not in SELF_NAMES]  # includes "_unknown_" faces
     if not pets and not labels & ANIMAL_LABELS:

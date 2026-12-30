@@ -37,7 +37,7 @@ The site uses the custom domain **itszhixinwang.com** (see `CNAME`). Its DNS is 
 
 `tools/sync_pet_favorites.py` runs on Zhixin's Mac every 30 minutes and publishes pet photos from the Apple Photos **Favorites** album:
 
-- A favorite goes on Tofu's, Mango's or Moona's page only when Photos knows which pet it is (named in People & Pets, or given the pet's name as a keyword).
+- A favorite goes on Tofu's, Mango's or Moona's page only when the sync knows which pet it is: named in People & Pets, given the pet's name as a keyword, or put in the album **Website - Tofu** (or **- Mango**, **- Moona**).
 - Zhixin may be in the photo (named "Zhixin" in People & Pets; see `SELF_NAMES`). Nobody else may.
 - When in doubt (the pet isn't named, someone else is named, there's an unnamed face, or Photos sees a person who isn't named Zhixin), the photo isn't published. It goes in the Photos album **Website - Check**, and a Mac notification says so.
 - To publish a photo from that album anyway, add it to the album **Website - Approved**.
