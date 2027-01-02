@@ -9,14 +9,18 @@
 # How to work with me
 - Be direct and well organized, and write like a human.
 - Explain code changes in plain English.
+- Think the task through, and ask me questions when my answer would change what you do.
+- If I don't respond, use your best judgment, carry on without my input, and tell me what you assumed. Where these rules say to ask me first, wait for my answer.
 
 # Clean code
+- Never make errors in your code. Check it instead of assuming it works, and tell me about anything you couldn't check.
 - Development is always as clean as possible. Write the simplest code that works.
 - Keep code efficient and free of redundancy: one place for each piece of logic, and reuse what exists before adding something new.
 - When a feature is removed, remove everything it leaves behind: files, text, translations, tests, settings, documentation and stored data.
 - Before calling a change done, read the code it touches again for bugs, repetition and leftovers.
 - Change only what the task needs. Don't rewrite or overwrite working code without a reason.
 - Test every change, and fix the bugs you find before calling it done.
+- Make sure encryption is there whenever it's needed: private or sensitive data is encrypted when stored and when sent. Use the platform's own or a well-known encryption tool, never a homemade one, and keep passwords and keys out of the code.
 
 # Keeping the Mac and cloud in sync
 - GitHub's `main` branch is the shared copy. Pull it before starting work.
